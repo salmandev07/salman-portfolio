@@ -546,7 +546,7 @@ const Skills = () => {
                   : (isDark ? 'rgba(255,255,255,0.04)' : 'rgba(255,255,255,0.6)'),
                 color: isActive
                   ? (isDark ? '#f0f0f0' : '#111111')
-                  : (isDark ? '#555555' : '#666666'),
+                  : (isDark ? '#8a8a8a' : '#666666'),
                 border: `1px solid ${isActive ? (isDark ? 'rgba(255,255,255,0.12)' : 'rgba(0,0,0,0.08)') : 'transparent'}`,
                 boxShadow: isActive
                   ? isDark ? '0 4px 20px rgba(0,0,0,0.3)' : '0 4px 20px rgba(0,0,0,0.06)'
