@@ -276,9 +276,9 @@ const Navbar = () => {
   return (
     <motion.nav initial={{ y: -20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={SPRING}
       className={`fixed top-0 left-0 right-0 z-[100000] theme-transition ${
-        scrolled ? 'backdrop-blur-md border-b shadow-sm' : ''
+        scrolled ? 'border-b shadow-sm' : ''
       }`}
-      style={{ background: scrolled ? (isDark ? 'rgba(20,20,20,0.8)' : 'rgba(255,255,255,0.8)') : 'transparent', borderColor: isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)' }}>
+      style={{ background: scrolled ? (isDark ? 'rgba(10,10,10,0.94)' : 'rgba(242,242,242,0.94)') : 'transparent', borderColor: isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)' }}>
       <div className="container mx-auto px-5 sm:px-6 flex items-center justify-between h-14 sm:h-16">
         <a href="#home" onClick={(e) => onNavClick(e, '#home')} className="font-display font-bold text-lg text-tp">SK.</a>
         <div className="hidden md:flex items-center gap-8">
@@ -342,10 +342,10 @@ const Hero = () => {
   return (
     <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden pt-24 sm:pt-20 pb-8 sm:pb-12">
       {/* Background ambient glow spots */}
-      <div className="absolute top-1/4 left-1/4 w-48 sm:w-80 h-48 sm:h-80 rounded-full blur-3xl pointer-events-none -z-10 transition-colors duration-700"
-        style={{ background: isDark ? 'rgba(16,185,129,0.06)' : 'rgba(16,185,129,0.1)' }} />
-      <div className="absolute bottom-1/3 right-1/4 w-56 sm:w-96 h-56 sm:h-96 rounded-full blur-3xl pointer-events-none -z-10 transition-colors duration-700"
-        style={{ background: isDark ? 'rgba(6,182,212,0.05)' : 'rgba(6,182,212,0.1)' }} />
+      <div className="absolute top-1/4 left-1/4 w-48 sm:w-80 h-48 sm:h-80 rounded-full pointer-events-none -z-10"
+        style={{ background: isDark ? 'radial-gradient(circle, rgba(16,185,129,0.14) 0%, rgba(16,185,129,0.05) 45%, transparent 70%)' : 'radial-gradient(circle, rgba(16,185,129,0.18) 0%, rgba(16,185,129,0.06) 45%, transparent 70%)' }} />
+      <div className="absolute bottom-1/3 right-1/4 w-56 sm:w-96 h-56 sm:h-96 rounded-full pointer-events-none -z-10"
+        style={{ background: isDark ? 'radial-gradient(circle, rgba(6,182,212,0.1) 0%, rgba(6,182,212,0.04) 45%, transparent 70%)' : 'radial-gradient(circle, rgba(6,182,212,0.16) 0%, rgba(6,182,212,0.05) 45%, transparent 70%)' }} />
 
       <div
         className="container mx-auto px-5 sm:px-6 relative z-10"
@@ -398,10 +398,10 @@ const Hero = () => {
           <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }}
             transition={{ ...SPRING, delay: 0.4 }}
             className="flex items-center justify-center mt-2 md:mt-0">
-            <div className="relative hero-float">
+            <div className="relative">
               
-              <div className="absolute -inset-4 md:-inset-6 lg:-inset-10 rounded-full pointer-events-none hero-glow"
-                style={{ background: isDark ? 'radial-gradient(circle, rgba(16,185,129,0.08) 0%, rgba(6,182,212,0.04) 40%, transparent 70%)' : 'radial-gradient(circle, rgba(16,185,129,0.12) 0%, rgba(6,182,212,0.08) 40%, transparent 70%)', filter: 'blur(40px)' }} />
+              <div className="absolute -inset-4 md:-inset-6 lg:-inset-10 rounded-full pointer-events-none"
+                style={{ background: isDark ? 'radial-gradient(circle, rgba(16,185,129,0.16) 0%, rgba(6,182,212,0.08) 40%, transparent 70%)' : 'radial-gradient(circle, rgba(16,185,129,0.22) 0%, rgba(6,182,212,0.12) 40%, transparent 70%)' }} />
 
               <div className="relative p-[3px] rounded-[1.25rem] lg:rounded-[2rem]" style={{ background: isDark ? 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.03) 50%, rgba(255,255,255,0.06) 100%)' : 'linear-gradient(135deg, rgba(255,255,255,0.6) 0%, rgba(255,255,255,0.2) 50%, rgba(255,255,255,0.4) 100%)' }}>
                 <div className="relative overflow-hidden rounded-[1.15rem] lg:rounded-[1.85rem]" style={{ background: isDark ? '#141414' : '#F2F2F2' }}>
@@ -414,7 +414,7 @@ const Hero = () => {
 
               <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ ...SPRING, delay: 0.85 }}
                 className="absolute -left-1.5 md:-left-3 lg:-left-6 bottom-3 md:bottom-6 lg:bottom-12 z-20">
-                <div className="px-2.5 sm:px-3 md:px-4 py-2 sm:py-2.5 md:py-3 rounded-xl md:rounded-2xl flex items-center gap-2 sm:gap-2.5 md:gap-3 hero-card-float" style={{ background: isDark ? 'rgba(20,20,20,0.9)' : 'rgba(255,255,255,0.85)', border: `1px solid ${isDark ? 'rgba(255,255,255,0.08)' : 'rgba(255,255,255,0.6)'}`, boxShadow: isDark ? '0 8px 32px rgba(0,0,0,0.3)' : '0 8px 32px rgba(0,0,0,0.06)' }}>
+                <div className="px-2.5 sm:px-3 md:px-4 py-2 sm:py-2.5 md:py-3 rounded-xl md:rounded-2xl flex items-center gap-2 sm:gap-2.5 md:gap-3" style={{ background: isDark ? 'rgba(20,20,20,0.9)' : 'rgba(255,255,255,0.85)', border: `1px solid ${isDark ? 'rgba(255,255,255,0.08)' : 'rgba(255,255,255,0.6)'}`, boxShadow: isDark ? '0 8px 32px rgba(0,0,0,0.3)' : '0 8px 32px rgba(0,0,0,0.06)' }}>
                   <div className="w-7 h-7 sm:w-8 sm:h-8 md:w-9 md:h-9 rounded-lg md:rounded-xl flex items-center justify-center" style={{ background: 'linear-gradient(135deg, rgba(16,185,129,0.15) 0%, rgba(6,182,212,0.1) 100%)' }}>
                     <Code2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 md:w-5 md:h-5 text-emerald-600" />
                   </div>
@@ -427,7 +427,7 @@ const Hero = () => {
 
               <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ ...SPRING, delay: 0.95 }}
                 className="absolute -right-1.5 md:-right-3 lg:-right-6 top-3 md:top-6 lg:top-12 z-20">
-                <div className="px-2 sm:px-2.5 md:px-4 py-1.5 sm:py-2 md:py-3 rounded-lg md:rounded-xl lg:rounded-2xl flex items-center gap-1.5 sm:gap-2 md:gap-2.5 hero-card-float-delayed" style={{ background: isDark ? 'rgba(20,20,20,0.9)' : 'rgba(255,255,255,0.85)', border: `1px solid ${isDark ? 'rgba(255,255,255,0.08)' : 'rgba(255,255,255,0.6)'}`, boxShadow: isDark ? '0 8px 32px rgba(0,0,0,0.3)' : '0 8px 32px rgba(0,0,0,0.06)' }}>
+                <div className="px-2 sm:px-2.5 md:px-4 py-1.5 sm:py-2 md:py-3 rounded-lg md:rounded-xl lg:rounded-2xl flex items-center gap-1.5 sm:gap-2 md:gap-2.5" style={{ background: isDark ? 'rgba(20,20,20,0.9)' : 'rgba(255,255,255,0.85)', border: `1px solid ${isDark ? 'rgba(255,255,255,0.08)' : 'rgba(255,255,255,0.6)'}`, boxShadow: isDark ? '0 8px 32px rgba(0,0,0,0.3)' : '0 8px 32px rgba(0,0,0,0.06)' }}>
                   <div className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7 rounded-md lg:rounded-lg flex items-center justify-center" style={{ background: 'linear-gradient(135deg, rgba(16,185,129,0.15) 0%, rgba(6,182,212,0.1) 100%)' }}>
                     <Brain className="w-2.5 h-2.5 sm:w-3 sm:h-3 md:w-3.5 md:h-3.5 text-emerald-600" />
                   </div>
@@ -743,8 +743,22 @@ const Achievements = () => (
 const TechMarquee = () => {
   const { theme } = useTheme()
   const isDark = theme === 'dark'
+  const sectionRef = useRef(null)
+  const [active, setActive] = useState(true)
+
+  useEffect(() => {
+    const el = sectionRef.current
+    if (!el) return
+    const observer = new IntersectionObserver(
+      ([entry]) => setActive(entry.isIntersecting),
+      { rootMargin: '100px 0px' }
+    )
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
+
   return (
-    <section className="py-12 sm:py-20 overflow-hidden border-y" style={{ borderColor: isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)' }}>
+    <section ref={sectionRef} className="py-12 sm:py-20 overflow-hidden border-y" style={{ borderColor: isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)' }}>
       <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
         transition={SPRING}
         className="text-center mb-5 sm:mb-8">
@@ -753,7 +767,7 @@ const TechMarquee = () => {
       <div className="relative">
         <div className="absolute left-0 top-0 bottom-0 w-12 sm:w-24 bg-gradient-to-r to-transparent z-10 pointer-events-none" style={{ ['--tw-gradient-from']: isDark ? '#0a0a0a' : '#F2F2F2' }} />
         <div className="absolute right-0 top-0 bottom-0 w-12 sm:w-24 bg-gradient-to-l to-transparent z-10 pointer-events-none" style={{ ['--tw-gradient-from']: isDark ? '#0a0a0a' : '#F2F2F2' }} />
-        <div className="flex marquee gap-5 sm:gap-8 w-max">
+        <div className={`flex marquee gap-5 sm:gap-8 w-max ${active ? '' : 'marquee-paused'}`}>
           {[...TECH_MARQUEE, ...TECH_MARQUEE].map((t, i) => (
             <div key={i} className="px-3.5 sm:px-6 py-2 sm:py-3 text-[11px] sm:text-sm whitespace-nowrap rounded-full text-tm"
               style={{
@@ -1331,7 +1345,7 @@ const App = () => {
 
   return (
     <ThemeProvider>
-      <main className="relative min-h-screen overflow-x-hidden">
+      <main className="relative min-h-screen overflow-x-clip">
         <ScrollProgress />
         <AppToaster />
         <Navbar />
