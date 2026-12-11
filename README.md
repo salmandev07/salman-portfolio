@@ -1,94 +1,83 @@
-# Salman Khan — Premium Portfolio
+# Salman Khan — Portfolio
 
-A world-class personal portfolio built with Next.js 15, Tailwind CSS, Framer Motion, shadcn/ui, and Lucide React.
+Personal portfolio for Salman Khan, built with Next.js 15 (App Router), React 18,
+Tailwind CSS and Framer Motion.
 
-Live design highlights:
-- Glassmorphism UI, aurora background, animated mesh gradients
-- Floating profile card with animated rings & glow pulse
-- Typing animation, magnetic buttons, mouse-follow spotlight
-- Interactive skills, project case studies, experience timeline
-- GitHub contribution graph, testimonials carousel
-- Contact form that saves messages to MongoDB
-- Fully responsive, dark mode by default
+## Tech stack
 
-## 1. Prerequisites
+- **Framework:** Next.js 15.5 (App Router, JavaScript)
+- **UI:** React 18, Tailwind CSS 3, shadcn-style glass UI, Lucide icons
+- **Animation:** Framer Motion, Lenis (desktop smooth scroll only)
+- **Notifications:** Sonner
+- **Backend:** Next.js Route Handlers
+  - `nodemailer` for the contact form
+  - GitHub REST + GraphQL APIs for profile and contribution data
+- **Images:** `next/image` (AVIF/WebP optimization)
+- **Package manager:** Yarn 1
 
-- Node.js 18.18+ (recommended Node 20)
-- Yarn (`npm install -g yarn`) — this project uses Yarn, not npm
-- (Optional) A local or cloud MongoDB instance — only needed if you want the **contact form** to actually save messages
+## Requirements
 
-## 2. Install
+- Node.js 18.18+ (Node 20 recommended)
+- Yarn (`npm install -g yarn`)
+
+## Setup
 
 ```bash
 yarn install
-```
-
-## 3. Environment variables
-
-Create a file named `.env` in the project root (same level as `package.json`) with:
-
-```
-MONGO_URL=mongodb://localhost:27017
-DB_NAME=portfolio
-NEXT_PUBLIC_BASE_URL=http://localhost:3000
-```
-
-- If you don't have MongoDB locally, you can either:
-  - Install MongoDB Community Edition, or
-  - Use a free MongoDB Atlas cluster and paste the connection string into `MONGO_URL`, or
-  - Just ignore it — the rest of the site works perfectly without it; only the contact form submit will fail.
-
-## 4. Run the dev server
-
-```bash
+cp .env.example .env
 yarn dev
 ```
 
-Open http://localhost:3000
+Open http://localhost:3000.
 
-## 5. Build for production
+## Environment variables
+
+```bash
+NEXT_PUBLIC_BASE_URL=http://localhost:3000
+
+# GitHub token with read:user access (for the contribution graph)
+GITHUB_TOKEN=
+
+# Gmail account + App Password used by the contact form
+EMAIL_USER=
+EMAIL_PASS=
+
+# Optional recipient override (defaults to salmandevxofficial@gmail.com)
+EMAIL_TO=
+```
+
+Only the contact form and GitHub contribution graph require credentials. The
+rest of the site works without them.
+
+## Scripts
+
+```bash
+yarn dev     # development server on 0.0.0.0:3000
+yarn build   # production build
+yarn start   # production server
+```
+
+## Structure
+
+```
+app/
+  api/[[...path]]/route.js   # contact, GitHub profile + contributions, health
+  globals.css                # theme, glass effects, base styles
+  layout.js                  # fonts, metadata, theme bootstrap
+  page.js                    # page sections
+  ThemeProvider.jsx          # light/dark theme context
+public/
+  salman_profile.jpg         # optimized portrait
+next.config.js
+tailwind.config.js
+```
+
+## Deployment
+
+Deploy to Vercel (recommended) or any Node host. Set the environment variables
+above in the host dashboard before deploying.
 
 ```bash
 yarn build
 yarn start
 ```
-
-## 6. Project structure
-
-```
-app/
-  api/[[...path]]/route.js   # Backend API routes (contact form, health check)
-  globals.css                # Theme, glass effects, animations
-  layout.js                  # Root layout + metadata
-  page.js                    # All sections of the portfolio (single-file)
-components/ui/               # shadcn/ui components
-lib/                         # utils
-package.json
-tailwind.config.js
-next.config.js
-```
-
-## 7. Where to customize
-
-All content lives at the top of `app/page.js`:
-
-- `PROFILE_IMG` — your photo URL (replace with your own)
-- `NAV_LINKS`, `TYPING_ROLES`, `STATS`
-- `SKILLS`, `PROJECTS`, `EXPERIENCE`, `ACHIEVEMENTS`
-- `TECH_MARQUEE`, `TESTIMONIALS`
-- Update social links inside `Hero`, `Contact`, and `Footer`
-
-Theme colors live in `app/globals.css` (CSS variables and `.gradient-text` / `.glass` utilities).
-
-## 8. Deploying
-
-This is a standard Next.js 15 app. You can deploy to:
-- Vercel (recommended — zero config)
-- Netlify
-- Any Node host
-
-Remember to set `MONGO_URL`, `DB_NAME`, and `NEXT_PUBLIC_BASE_URL` in your host's environment settings.
-
----
-
-Made with care. Happy hacking!
